@@ -1,0 +1,75 @@
+name: Build Windows EXE
+
+on:
+  push:
+    branches: [main, master]
+    tags: ['v*']
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: write   # needed to attach the ZIP to a GitHub Release on tags
+
+jobs:
+  build:
+    runs-on: windows-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+          architecture: x64
+          cache: pip
+          cache-dependency-path: requirements.lock
+
+      - name: Install pinned dependencies
+        shell: pwsh
+        run: |
+          python -m pip install --disable-pip-version-check -r requirements.lock
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+
+      - name: Check imports
+        shell: pwsh
+        run: python -c "import mediapipe, scipy, cv2, onnxruntime, OpenGL, PySide6.QtOpenGLWidgets; print('imports ok')"
+
+      - name: Build with PyInstaller
+        shell: pwsh
+        run: |
+          python -m PyInstaller --noconfirm "Face Generator.spec"
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+
+      - name: Add licences and create portable ZIP
+        shell: pwsh
+        run: |
+          python scripts/release_notices.py
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+
+      - name: Smoke test (EXE must start and stay running)
+        shell: pwsh
+        env:
+          QT_QPA_PLATFORM: offscreen
+          PES_FACE_HOME: ${{ runner.temp }}\face-home
+        run: |
+          $exe = Join-Path (Get-Location) 'dist\Face Generator\Face Generator.exe'
+          $p = Start-Process -FilePath $exe -PassThru
+          Start-Sleep -Seconds 15
+          if ($p.HasExited) { throw "Face Generator.exe exited early with code $($p.ExitCode)" }
+          Stop-Process -Id $p.Id -Force
+          Write-Host 'EXE started successfully'
+
+      - name: Upload portable ZIP
+        uses: actions/upload-artifact@v4
+        with:
+          name: PES-2021-Face-Generator-Windows-x64
+          path: dist/PES-2021-Face-Generator-Windows-x64.zip
+          if-no-files-found: error
+          compression-level: 0
+
+      - name: Publish GitHub Release
+        if: startsWith(github.ref, 'refs/tags/v')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: dist/PES-2021-Face-Generator-Windows-x64.zip
+          generate_release_notes: true
