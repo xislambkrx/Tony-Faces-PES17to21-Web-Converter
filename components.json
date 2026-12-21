@@ -1,0 +1,67 @@
+[
+  {
+    "path": "tools/python/pes_file_tools/fpk.py",
+    "url": "https://raw.githubusercontent.com/the4chancup/pes-file-tools/9cdfcc5ce902a8908a851787298cf8f79862a3c6/lib/pes_file_tools/fpk.py",
+    "sha256": "17a0e45538c90917e28ae3060b97874d8ec1e3bbbbba4ad7b280ed757d3ed445"
+  },
+  {
+    "path": "tools/python/pes_file_tools/ftex.py",
+    "url": "https://raw.githubusercontent.com/the4chancup/pes-file-tools/9cdfcc5ce902a8908a851787298cf8f79862a3c6/lib/pes_file_tools/ftex.py",
+    "sha256": "3c941468380c96b9e59852fb9330bd3ff1fc34191a6243f592229bf1aad95616"
+  },
+  {
+    "path": "tools/python/pes_file_tools/cpk.py",
+    "url": "https://raw.githubusercontent.com/the4chancup/pes-file-tools/9cdfcc5ce902a8908a851787298cf8f79862a3c6/lib/pes_file_tools/cpk.py",
+    "sha256": "e0ec7a4fabfb0374171bfe3eb65b2db573e4785b6224d768658c63030b3556c9"
+  },
+  {
+    "path": "tools/python/pes_file_tools/crilayla.py",
+    "url": "https://raw.githubusercontent.com/the4chancup/pes-file-tools/9cdfcc5ce902a8908a851787298cf8f79862a3c6/lib/pes_file_tools/crilayla.py",
+    "sha256": "1d3fe13f0f0239eaf4fc8298f110fb3e3e60f7dbf38cf4f90f1defc029f72f65"
+  },
+  {
+    "path": "tools/python/pes_file_tools/zlib.py",
+    "url": "https://raw.githubusercontent.com/the4chancup/pes-file-tools/9cdfcc5ce902a8908a851787298cf8f79862a3c6/lib/pes_file_tools/zlib.py",
+    "sha256": "dd0bc67524cee290b89c341c5f64a6ab4dd2215f92b2dd38a50446a048c41e14"
+  },
+  {
+    "path": "tools/python/FmdlFile.py",
+    "url": "https://raw.githubusercontent.com/the4chancup/pes-fmdl-blender/231093d3a056176b8d6e33e79d13f5563b27b985/pes-fmdl/FmdlFile.py",
+    "sha256": "7851f30497a61bb18994e1d1f7d0c5bd3b97404051efd14d9b1376e531b56457"
+  },
+  {
+    "path": "tools/texconv.exe",
+    "url": "https://github.com/microsoft/DirectXTex/releases/download/may2026/texconv.exe",
+    "sha256": "dcfdec10244e02cf5037fba089c55fb7e1326b1c8181742d77d15fa5cb5eef06"
+  },
+  {
+    "path": "models/face_landmarker.task",
+    "url": "https://storage.googleapis.com/mediapipe-models/face_landmarker/face_landmarker/float16/1/face_landmarker.task",
+    "sha256": "64184e229b263107bc2b804c6625db1341ff2bb731874b0bcc2fe6544e0bc9ff"
+  },
+  {
+    "path": "models/selfie.tflite",
+    "url": "https://storage.googleapis.com/mediapipe-models/image_segmenter/selfie_multiclass_256x256/float32/1/selfie_multiclass_256x256.tflite",
+    "sha256": "c6748b1253a99067ef71f7e26ca71096cd449baefa8f101900ea23016507e0e0"
+  },
+  {
+    "path": "tools/blender.zip",
+    "url": "https://download.blender.org/release/Blender4.5/blender-4.5.3-windows-x64.zip",
+    "sha256": "6b657c8bdd3a7b65b07b9e1ae17eb4be7dd4aa23121da7f3d3354fc2551330a7"
+  },
+  {
+    "path": "models/hair_embedder.tflite",
+    "url": "https://storage.googleapis.com/mediapipe-models/image_embedder/mobilenet_v3_small/float32/1/mobilenet_v3_small.tflite",
+    "sha256": "bbbb4c51a55a53905af1daec995ca1aae355046f8839bb8c9f5ce9271394bc40"
+  },
+  {
+    "path": "models/text_model_quantized.onnx",
+    "url": "https://huggingface.co/Xenova/clip-vit-base-patch32/resolve/6b7c523703ae26e39be4b03774966f8571c7f523/onnx/text_model_quantized.onnx",
+    "sha256": "73baab855d406190da9faa498cfedf65f15cf309f4cc7385b7b032e6d08e5c3a"
+  },
+  {
+    "path": "models/vision_model_quantized.onnx",
+    "url": "https://huggingface.co/Xenova/clip-vit-base-patch32/resolve/6b7c523703ae26e39be4b03774966f8571c7f523/onnx/vision_model_quantized.onnx",
+    "sha256": "583fd1110a514667812fee7d684952aaf82a99b959760c8d7dca7e0ab9839299"
+  }
+]
